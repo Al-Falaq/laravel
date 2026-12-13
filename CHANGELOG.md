@@ -31,7 +31,7 @@ This is the CI-verified matrix; the broader **supported** statement (including P
 | 8.3 | 13.x | 11.x | `prefer-stable` |
 | 8.4 | 13.x | 11.x | `prefer-stable` |
 
-Core constraint: `al-falaq/al-falaq` `^0.5.0 || ^0.6.0` (v0.5.0 pinned locally). Quality gates: Pint, PHPStan max + Larastan, Rector dry-run, PHPUnit, ≥95% line coverage and ≥95% MSI.
+Core constraint: `al-falaq/al-falaq` `^0.5.0 || ^0.6.0` (v0.6.0 pinned locally). Quality gates: Pint, PHPStan max + Larastan, Rector dry-run, PHPUnit, ≥95% line coverage and ≥95% MSI.
 
 ### Support
 

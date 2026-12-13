@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "al-falaq/al-falaq",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Al-Falaq/al-falaq.git",
-                "reference": "4e3ee5705a5cae8170f322955f93cc1ef8408a85"
+                "reference": "0314bf150607ba458331f49c6ebd8381fb388d51"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Al-Falaq/al-falaq/zipball/4e3ee5705a5cae8170f322955f93cc1ef8408a85",
-                "reference": "4e3ee5705a5cae8170f322955f93cc1ef8408a85",
+                "url": "https://api.github.com/repos/Al-Falaq/al-falaq/zipball/0314bf150607ba458331f49c6ebd8381fb388d51",
+                "reference": "0314bf150607ba458331f49c6ebd8381fb388d51",
                 "shasum": ""
             },
             "require": {
@@ -59,9 +59,9 @@
             ],
             "support": {
                 "issues": "https://github.com/Al-Falaq/al-falaq/issues",
-                "source": "https://github.com/Al-Falaq/al-falaq/tree/v0.5.0"
+                "source": "https://github.com/Al-Falaq/al-falaq/tree/v0.6.0"
             },
-            "time": "2026-12-05T01:46:31+00:00"
+            "time": "2026-12-13T15:21:52+00:00"
         },
         {
             "name": "brick/math",

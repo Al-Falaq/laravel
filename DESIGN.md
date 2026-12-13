@@ -104,7 +104,7 @@ Decisions that future contributors must not silently reverse.
 | D02 | Public return types are core value objects and envelopes. | One vocabulary across frameworks; no wrapper DTOs to drift. |
 | D03 | Package namespace is `AlFalaq\Laravel\` (see §6). | Framework-per-package namespaces scale to `AlFalaq\Symfony\`, `AlFalaq\WordPress\`. |
 | D04 | Laravel 12 and 13 supported; PHP floor 8.2. | Matches core's PHP floor; covers the two Laravel versions still in support. |
-| D05 | Core constraint `^0.5.0 \|\| ^0.6.0`; v1.0 must not require P1.2 civil-time types. | v0.5.0 is the latest tag and contains all needed APIs; 0.6 additions are additive. |
+| D05 | Core constraint `^0.5.0 \|\| ^0.6.0`; v1.0 must not require P1.2 civil-time types. | v0.5.0 was the latest tag at design time and contains all needed APIs; 0.6.0 additions are additive and opt-in. |
 | D06 | No clock read in provider registration, constructors, factories, or the core calculation. The adapter resolves "today" from the injected edge clock only when a caller omits the date argument. | Core's determinism rule; Octane-safe; keeps the compact core call pure. |
 | D07 | Carbon is accepted at the edge and converted immediately to core types. | Developer ergonomics without leaking framework types into the domain. |
 | D08 | `PrayerTimesCalculator` is resolved per `CalculationParameters`, never a singleton. | Core guide: a shared singleton changes strategies for per-request parameters. |
