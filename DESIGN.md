@@ -880,7 +880,7 @@ No other core namespace is imported. See `docs/integrations.md` in the core repo
 ## Appendix B — Planned repository layout
 
 ```
-al-falaq-laravel/
+laravel/
 ├── README.md                      # written
 ├── DESIGN.md                      # written
 ├── CHANGELOG.md                   # first release

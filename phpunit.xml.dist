@@ -7,7 +7,7 @@
          failOnRisky="true"
          failOnWarning="true">
     <testsuites>
-        <testsuite name="al-falaq-laravel">
+        <testsuite name="al-falaq/laravel">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

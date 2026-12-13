@@ -124,7 +124,7 @@ The five `extra.laravel.aliases` from DESIGN §4.2 are **not** declared in M0: t
          failOnRisky="true"
          failOnWarning="true">
     <testsuites>
-        <testsuite name="al-falaq-laravel">
+        <testsuite name="al-falaq/laravel">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

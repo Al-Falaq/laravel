@@ -1,4 +1,4 @@
-# al-falaq-laravel
+# al-falaq/laravel
 
 > **v0.1.0 — approved for release.**
 >
