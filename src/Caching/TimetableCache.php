@@ -4,13 +4,11 @@ declare(strict_types=1);
 
 namespace AlFalaq\Laravel\Caching;
 
-use AlFalaq\AlFalaq\Prayer\Enums\CalculationMethod;
 use AlFalaq\AlFalaq\Prayer\Services\TimetableService;
 use AlFalaq\AlFalaq\Prayer\ValueObjects\CalculationParameters;
 use AlFalaq\AlFalaq\Prayer\ValueObjects\PrayerSchedule;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\CivilDate;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\Coordinates;
-use AlFalaq\AlFalaq\SharedKernel\ValueObjects\LibraryVersion;
 use Illuminate\Contracts\Cache\Factory;
 use Illuminate\Contracts\Cache\Repository;
 use Psr\Log\LoggerInterface;
@@ -38,19 +36,16 @@ final readonly class TimetableCache
         ?string $discriminator,
         string $prefix,
     ): string {
-        $input = [
-            'coordinates' => $coordinates->toArray(),
-            'year' => $year,
-            'month' => $month,
-            'parameters' => $parameters->toArray(),
-            'library_version' => LibraryVersion::CURRENT,
-            'method_source_version' => CalculationMethod::SOURCE_VERSION,
-            'package_version' => $this->packageVersion,
-            // Base64 keeps arbitrary discriminator bytes losslessly UTF-8-safe for JSON.
-            'discriminator' => $discriminator === null ? null : base64_encode($discriminator),
-        ];
+        $record = CacheKeyRecord::forTimetable(
+            $coordinates,
+            $year,
+            $month,
+            $parameters,
+            $discriminator,
+            $this->packageVersion,
+        );
 
-        return $prefix.hash('sha256', (string) json_encode(self::sortRecursive($input), JSON_THROW_ON_ERROR));
+        return $prefix.hash('sha256', CacheKeyRecord::canonical($record));
     }
 
     /**
@@ -218,22 +213,5 @@ final readonly class TimetableCache
         } catch (\Throwable) {
             // A logging failure must not replace the computed result.
         }
-    }
-
-    /**
-     * @param  array<mixed>  $value
-     * @return array<mixed>
-     */
-    private static function sortRecursive(array $value): array
-    {
-        ksort($value);
-
-        foreach ($value as $key => $item) {
-            if (is_array($item)) {
-                $value[$key] = self::sortRecursive($item);
-            }
-        }
-
-        return $value;
     }
 }

@@ -12,4 +12,10 @@ $config = new Configuration;
 return $config
     ->ignoreErrorsOnPackage('laravel/framework', [ErrorType::DEV_DEPENDENCY_IN_PROD])
     ->ignoreErrorsOnPackage('illuminate/contracts', [ErrorType::UNUSED_DEPENDENCY])
-    ->ignoreErrorsOnPackage('illuminate/support', [ErrorType::UNUSED_DEPENDENCY]);
+    ->ignoreErrorsOnPackage('illuminate/support', [ErrorType::UNUSED_DEPENDENCY])
+    // Opt-in adapters reference core 0.7 symbols that an older installed core
+    // cannot autoload; their PHPStan-only stand-ins live in stubs/.
+    ->ignoreUnknownClasses([
+        'AlFalaq\\AlFalaq\\SharedKernel\\Contracts\\CalculationCache',
+        'AlFalaq\\AlFalaq\\SharedKernel\\ValueObjects\\CacheKey',
+    ]);
