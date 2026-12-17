@@ -60,6 +60,12 @@ jobs:
             testbench: '11'
             phpunit: '11.5'
             preference: prefer-stable
+          - php: '8.4'
+            laravel: '13'
+            testbench: '11'
+            phpunit: '11.5'
+            preference: prefer-stable
+            core: 'dev-main@dev'
     steps:
       - uses: actions/checkout@v4
 
@@ -76,6 +82,10 @@ jobs:
           laravel/framework:^${{ matrix.laravel }}.0
           orchestra/testbench:^${{ matrix.testbench }}.0
           phpunit/phpunit:^${{ matrix.phpunit }}
+
+      - name: Pin the forward-compatible core
+        if: matrix.core != ''
+        run: composer require --no-update al-falaq/al-falaq:'${{ matrix.core }}'
 
       - name: Install dependencies
         run: composer update --no-interaction --prefer-dist --${{ matrix.preference }}
