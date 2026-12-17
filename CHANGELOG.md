@@ -2,6 +2,19 @@
 
 All notable changes to `al-falaq/laravel` are recorded here. The project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): during `0.x`, a minor may contain breaking changes, and each is called out here (DESIGN §20).
 
+## [Unreleased]
+
+Planned additive minor `0.2.0` (Release C, PR 6). No `AlFalaqService` signature, clock seam or cache-discriminator contract changes.
+
+### Added
+
+- Opt-in adoption of the core P1.5 facade through a bridge-owned `CorePrayerTimes` port. The calculation path is chosen once at container wiring: the facade on cores that declare it, otherwise the existing `PrayerTimesCalculator::defaultFor()` path. Coordinate, date and parameter resolution stay in `PrayerTimesService`.
+- Optional `CoreCacheAdapter` implementing the core P2.5 `CalculationCache` port, hashing the same version-complete `CacheKeyRecord` the bridge's monthly cache uses. The bridge's own cache and its discriminator bypass remain the default.
+
+### Changed
+
+- Supported core range widened to `al-falaq/al-falaq` `^0.5.0 || ^0.6.0 || ^0.7.0` (never narrowed). CI adds a forward-compatibility matrix leg against core `dev-main`; the stable legs keep `v0.6.0` coverage with guarded skips for the new core APIs.
+
 ## [0.1.0] - 2026-12-12
 
 First release of the Laravel bridge for [al-falaq](https://github.com/al-falaq/al-falaq). The staged `AlFalaqService` contract ships all 16 §11.1 methods — five from M1, four from M2 and seven from M3 — through five facades and five focused services. **No core file was modified.** Signed off by the al-falaq core team on 2026-12-12; tagging follows a green `main` run.
