@@ -19,6 +19,7 @@ use AlFalaq\AlFalaq\SharedKernel\ValueObjects\Coordinates;
 use AlFalaq\Laravel\Caching\TimetableCache;
 use AlFalaq\Laravel\Contracts\AlFalaqConfiguration;
 use AlFalaq\Laravel\Contracts\Clock;
+use AlFalaq\Laravel\Contracts\CorePrayerTimes;
 use AlFalaq\Laravel\Factories\CalculationParametersFactory;
 use AlFalaq\Laravel\Factories\CoordinatesFactory;
 
@@ -34,6 +35,7 @@ final readonly class PrayerTimesService
         private NextPrayerResolver $nextPrayer,
         private TimetableCache $cache,
         private Clock $clock,
+        private CorePrayerTimes $core,
     ) {}
 
     /**
@@ -50,7 +52,7 @@ final readonly class PrayerTimesService
     ): PrayerSchedule {
         $resolved = $this->parameters($parameters);
 
-        return PrayerTimesCalculator::defaultFor($resolved)->calculate(
+        return $this->core->prayerTimes(
             $this->observer($coordinates),
             $this->dates->resolve($date, $zone),
             $resolved,
@@ -71,7 +73,7 @@ final readonly class PrayerTimesService
     ): PrayerCalculationOutcome {
         $resolved = $this->parameters($parameters);
 
-        return PrayerTimesCalculator::defaultFor($resolved)->calculateWithMetadata(
+        return $this->core->prayerTimesWithMetadata(
             $this->observer($coordinates),
             $this->dates->resolve($date, $zone),
             $resolved,

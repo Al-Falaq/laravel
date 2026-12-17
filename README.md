@@ -33,7 +33,7 @@ See [DESIGN.md](DESIGN.md) for the founding design, boundaries, API surface, com
 |---|---|
 | PHP | 8.2+ (PHP 8.3+ with Laravel 13) |
 | Laravel | 12.x, 13.x |
-| Core library | `al-falaq/al-falaq` `^0.5.0 \|\| ^0.6.0` |
+| Core library | `al-falaq/al-falaq` `^0.5.0 \|\| ^0.6.0 \|\| ^0.7.0` |
 | Composer | 2.x |
 
 The package requires only the Illuminate components it actually uses plus the core library. It never makes al-falaq require Laravel.

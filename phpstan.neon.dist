@@ -6,6 +6,10 @@ parameters:
     paths:
         - src
         - tests
+    scanFiles:
+        - stubs/AlFalaq.php
+        - stubs/CacheKey.php
+        - stubs/CalculationCache.php
     checkMissingCallableSignature: true
     checkTooWideThrowTypesInProtectedAndPublicMethods: true
     exceptions:

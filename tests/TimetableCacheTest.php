@@ -12,6 +12,7 @@ use AlFalaq\AlFalaq\Prayer\ValueObjects\PrayerSchedule;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\CivilDate;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\Coordinates;
 use AlFalaq\AlFalaq\SharedKernel\ValueObjects\LibraryVersion;
+use AlFalaq\Laravel\Caching\CacheKeyRecord;
 use AlFalaq\Laravel\Caching\DefaultTimetableMarker;
 use AlFalaq\Laravel\Caching\TimetableCache;
 use AlFalaq\Laravel\Factories\CalculationParametersFactory;
@@ -159,7 +160,7 @@ final class TimetableCacheTest extends TestCase
             'package_version' => '1.0.0',
             'discriminator' => null,
         ];
-        $sorted = (new \ReflectionMethod(TimetableCache::class, 'sortRecursive'))->invoke(null, $input);
+        $sorted = (new \ReflectionMethod(CacheKeyRecord::class, 'sortRecursive'))->invoke(null, $input);
         $expected = $this->prefix().hash('sha256', (string) json_encode($sorted, JSON_THROW_ON_ERROR));
 
         // Pins every canonical input, including both installed calculation-version constants.
@@ -561,7 +562,7 @@ final class TimetableCacheTest extends TestCase
 
     public function test_canonicalisation_sorts_nested_keys_recursively(): void
     {
-        $method = new \ReflectionMethod(TimetableCache::class, 'sortRecursive');
+        $method = new \ReflectionMethod(CacheKeyRecord::class, 'sortRecursive');
         $sorted = $method->invoke(null, ['b' => ['z' => 1, 'a' => 2], 'a' => 3]);
 
         self::assertSame(['a' => 3, 'b' => ['a' => 2, 'z' => 1]], $sorted);
