@@ -746,7 +746,7 @@ A single `tests/` suite uses `Orchestra\Testbench\TestCase`; no framework-specif
 | `FacadeTest` | Each facade resolves the expected binding and is mockable by swapping a partial instance of its final service. |
 | `ClockTest` | Fake clock makes `nextPrayer()` deterministic; no clock read during registration/construction. |
 | `TimezoneTest` | Carbon is converted without `setTimezone()`; display zone changes representation only; PHP default timezone is never consulted. |
-| `CacheTest` | Key stability for identical inputs; key changes for each parameter field and for version constants; custom calculator without discriminator bypasses cache; store failure degrades gracefully. |
+| `CacheTest` | Canonical key record is version-complete (coordinates, year/month, full `CalculationParameters::toArray()`, both version pins, package version, discriminator); key stability for identical inputs and a new key when any field changes; custom calculator without discriminator bypasses cache; store failure degrades gracefully. |
 | `HijriTest` | Calendar key grammar; sunset frame requires explicit coordinates and parameters; core exception propagates. |
 | `BoundaryTest` | No `Astro\` imports, no `AlFalaq\AlFalaq\` class declarations, no framework types passed into core signatures. |
 
@@ -851,8 +851,23 @@ Governance: decisions in §3.1 are recorded here and amended only by a document 
 10. Laravel 12 and 13 matrix, Pint, PHPStan max, and `composer validate --strict` are green.
 11. The named maintenance owner (**al-falaq core team**) is confirmed and the supported-version statement (§4) is published before v0.1.0.
 12. This document and `README.md` agree with the shipped code at every release.
+13. Dependency audit is green, an SPDX SBOM is published with the `v0.2.*` tag after all CI legs pass, the canonical cache-key record is asserted unchanged, and no runtime dependency is added for supply-chain work.
 
 Release confirmation for v0.1.0: the named maintenance owner (**al-falaq core team**, §23) explicitly approved the release on 2026-12-12 in response to a direct sign-off request; the confirmation is recorded in `docs/release-checklist.md`. Tagging follows a green `main` run. The §4 supported-version statement is published in `README.md` and in §4 above. `CHANGELOG.md` carries the CI-verified "tested against" matrix.
+
+---
+
+## 25. Supply-chain boundary
+
+| Field | Position |
+|---|---|
+| **Owner** | **al-falaq core team** (header, §23) owns this bridge, its release tags and the published SBOM. An optional package without a named owner is not releasable. |
+| **Trust boundary** | This package wires configuration, clock and container only. Every numeric answer comes from `al-falaq/al-falaq`; no framework type, no `Astro\` import and no `AlFalaq\AlFalaq\*` class declaration is introduced here (§2.2, §24). Supply-chain work adds nothing to `src/`. |
+| **Dependencies** | Declared explicitly in `composer.json`. Runtime `require` stays exactly `php`, `composer-runtime-api`, `al-falaq/al-falaq`, `illuminate/contracts`, `illuminate/support` and `psr/log`; `tests/SbomTest.php` pins that set. The generator lives in `tools/` and is never autoloaded, so publishing an SBOM adds no runtime dependency. |
+| **Audit** | `composer audit` runs in `composer ci` (`@audit:deps`) and in the CI "Composer manifest" step; a finding fails the gate. `composer.lock` is committed and resolved on the supported PHP floor. |
+| **SBOM** | `composer sbom` regenerates an SPDX 2.3 document from `composer.lock` (`tools/generate-sbom.php` — no network, no extra package, reproducible via `SOURCE_DATE_EPOCH`). CI uploads it as an artifact on every run; one tag-gated `release` job in `.github/workflows/ci.yml` attaches `sbom.spdx.json` to the `v0.2.*` GitHub Release, and only after the quality, tests, coverage and mutation legs pass. No second tag-triggered workflow exists. |
+| **Integrity vs authenticity** | The lock and SBOM state *what* was resolved (integrity). Authenticity is a property of the repository release/tag and Composer's verification of the locked distribution — never of code in this bridge, which reads no signature, file or network for supply-chain purposes. |
+| **Cache-key stability** | The canonical `CacheKeyRecord` is unchanged. `tests/CacheTest.php` asserts it still carries coordinates, year/month, the complete `CalculationParameters::toArray()`, `LibraryVersion::CURRENT`, `CalculationMethod::SOURCE_VERSION`, the package version and the discriminator, and that changing any one produces a new key. The documented "custom calculator without a discriminator bypasses the cache" contract (§15.4) is untouched. |
 
 ---
 

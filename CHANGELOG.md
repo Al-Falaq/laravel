@@ -8,6 +8,8 @@ Planned additive minor `0.2.0` (Release C, PR 6). No `AlFalaqService` signature,
 
 ### Added
 
+- Supply-chain CI: `composer sbom` generates an SPDX 2.3 document from `composer.lock` (dev-time tool, no runtime dependency; `SOURCE_DATE_EPOCH` makes it reproducible), CI uploads it as an artifact, and a single tag-gated job publishes it with the `v0.2.*` release after all four CI legs pass. `composer audit` remains a blocking gate in `composer ci`.
+- `tests/CacheTest.php` pins the version-complete canonical cache-key record: every input and every field of `CalculationParameters::toArray()` is part of the key, and changing any one yields a new key. No bridge signature, clock seam, cache-key contract or runtime dependency changed.
 - Opt-in adoption of the core P1.5 facade through a bridge-owned `CorePrayerTimes` port. The calculation path is chosen once at container wiring: the facade on cores that declare it, otherwise the existing `PrayerTimesCalculator::defaultFor()` path. Coordinate, date and parameter resolution stay in `PrayerTimesService`.
 - Optional `CoreCacheAdapter` implementing the core P2.5 `CalculationCache` port, hashing the same version-complete `CacheKeyRecord` the bridge's monthly cache uses. The bridge's own cache and its discriminator bypass remain the default.
 
