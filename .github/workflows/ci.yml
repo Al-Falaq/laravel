@@ -3,6 +3,9 @@ name: CI
 on:
   push:
     branches: [main, 'feat/**']
+    # A single tag-triggered job below publishes the SBOM with v0.2.x tags.
+    # No second release workflow is needed; all four CI legs gate the publish.
+    tags: ['v0.2.*']
   pull_request:
 
 permissions:
@@ -37,6 +40,16 @@ jobs:
           composer pint
           composer stan
           composer rector
+
+      - name: Software bill of materials
+        run: composer sbom
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: build/sbom.spdx.json
+          if-no-files-found: error
 
   tests:
     name: Tests (PHP ${{ matrix.php }}, Laravel ${{ matrix.laravel }}, ${{ matrix.preference }})
@@ -132,3 +145,53 @@ jobs:
 
       - name: Run Infection
         run: composer infection
+
+  release:
+    name: Publish SBOM (${{ github.ref_name }})
+    # The only tag-gated job in this workflow: publish only after the four CI
+    # legs (quality, tests, coverage, mutation) are green for the same tag.
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v0.2.')
+    needs: [quality, tests, coverage, mutation]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Generate SBOM for the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # Reproducible timestamp: the tagged commit, not the runner clock.
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          php tools/generate-sbom.php --out=build/sbom.spdx.json --version="${TAG#v}"
+
+      - name: Attach SBOM to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" build/sbom.spdx.json --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            # gh does not infer prerelease status from the tag; mark SemVer
+            # prerelease tags (e.g. v0.2.0-rc.1) explicitly so they are not
+            # published as final releases. The tag filter already admits them.
+            create_args=(--verify-tag --generate-notes)
+            if [[ "$TAG" == *-* ]]; then
+              create_args+=(--prerelease)
+            fi
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${create_args[@]}" build/sbom.spdx.json
+          fi

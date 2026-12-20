@@ -70,6 +70,7 @@
         "audit:deps": "composer audit --no-interaction",
         "ci": [
             "@audit:deps",
+            "@sbom",
             "@validate:strict",
             "@normalize:check",
             "@deps:analyse",
@@ -87,6 +88,7 @@
         "normalize:check": "composer normalize --dry-run",
         "pint": "pint --test",
         "rector": "rector process --dry-run --no-progress-bar",
+        "sbom": "php tools/generate-sbom.php --out=build/sbom.spdx.json",
         "stan": "phpstan analyse --no-progress",
         "test": "phpunit --no-coverage",
         "test:coverage": "phpunit --coverage-clover=build/coverage/clover.xml --coverage-text",
