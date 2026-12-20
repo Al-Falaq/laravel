@@ -63,6 +63,53 @@ final class SbomTest extends TestCase
         self::assertSame($root['SPDXID'], $firstRelationship['relatedSpdxElement']);
     }
 
+    public function test_document_namespace_is_distinct_per_document_version_and_reproducible(): void
+    {
+        $script = dirname(__DIR__).'/tools/generate-sbom.php';
+        $generate = static function (int $epoch) use ($script): array {
+            $command = sprintf(
+                'SOURCE_DATE_EPOCH=%d %s %s --version=0.2.0',
+                $epoch,
+                escapeshellarg(PHP_BINARY),
+                escapeshellarg($script)
+            );
+            exec($command, $lines, $status);
+            self::assertSame(0, $status, implode("\n", $lines));
+
+            return self::decode(implode("\n", $lines));
+        };
+
+        $first = $generate(1000);
+        $repeat = $generate(1000);
+        $later = $generate(2000);
+
+        self::assertSame($first, $repeat, 'A fixed SOURCE_DATE_EPOCH must reproduce a byte-identical SBOM.');
+
+        $firstCreation = $first['creationInfo'] ?? null;
+        $laterCreation = $later['creationInfo'] ?? null;
+        if (! is_array($firstCreation) || ! is_array($laterCreation)) {
+            self::fail('SBOM has no creationInfo object.');
+        }
+
+        $firstCreated = $firstCreation['created'] ?? null;
+        $laterCreated = $laterCreation['created'] ?? null;
+        if (! is_string($firstCreated) || ! is_string($laterCreated)) {
+            self::fail('SBOM has no creationInfo.created timestamps.');
+        }
+        self::assertNotSame($firstCreated, $laterCreated);
+
+        $firstNamespace = $first['documentNamespace'] ?? null;
+        $laterNamespace = $later['documentNamespace'] ?? null;
+        if (! is_string($firstNamespace) || ! is_string($laterNamespace)) {
+            self::fail('SBOM has no documentNamespace.');
+        }
+        self::assertNotSame(
+            $firstNamespace,
+            $laterNamespace,
+            'A changed document version must carry a distinct documentNamespace.'
+        );
+    }
+
     public function test_runtime_requirements_stay_declaration_only(): void
     {
         $composer = self::decode((string) file_get_contents(dirname(__DIR__).'/composer.json'));

@@ -138,7 +138,7 @@ $sbom = [
     'dataLicense' => 'CC0-1.0',
     'SPDXID' => 'SPDXRef-DOCUMENT',
     'name' => 'al-falaq/laravel@'.$version,
-    'documentNamespace' => 'https://spdx.org/spdxdocs/al-falaq-laravel/'.$version.'/'.substr(hash('sha256', (string) file_get_contents($lockPath)), 0, 16),
+    'documentNamespace' => '',
     'creationInfo' => [
         'created' => gmdate('Y-m-d\TH:i:s\Z', (int) ($_SERVER['SOURCE_DATE_EPOCH'] ?? time())),
         'creators' => [
@@ -149,6 +149,15 @@ $sbom = [
     'packages' => $packages,
     'relationships' => $relationships,
 ];
+
+// SPDX expects a distinct documentNamespace per document version. Derive the
+// suffix from the emitted document with documentNamespace removed: any change
+// to the content (including creationInfo.created) yields a distinct namespace,
+// while byte-identical output under a fixed SOURCE_DATE_EPOCH stays stable.
+$identity = $sbom;
+unset($identity['documentNamespace']);
+$identityJson = json_encode($identity, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+$sbom['documentNamespace'] = 'https://spdx.org/spdxdocs/al-falaq-laravel/'.$version.'/'.substr(hash('sha256', $identityJson), 0, 16);
 
 $json = json_encode($sbom, JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n";
 

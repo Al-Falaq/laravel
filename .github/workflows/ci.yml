@@ -186,5 +186,12 @@ jobs:
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" build/sbom.spdx.json --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes build/sbom.spdx.json
+            # gh does not infer prerelease status from the tag; mark SemVer
+            # prerelease tags (e.g. v0.2.0-rc.1) explicitly so they are not
+            # published as final releases. The tag filter already admits them.
+            create_args=(--verify-tag --generate-notes)
+            if [[ "$TAG" == *-* ]]; then
+              create_args+=(--prerelease)
+            fi
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${create_args[@]}" build/sbom.spdx.json
           fi
