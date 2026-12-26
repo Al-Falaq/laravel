@@ -1,10 +1,11 @@
 # al-falaq/laravel
 
 [![CI](https://github.com/Al-Falaq/laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/Al-Falaq/laravel/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/github/v/tag/Al-Falaq/laravel?label=version)](https://github.com/Al-Falaq/laravel/tags)
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![Latest Version](https://img.shields.io/packagist/v/al-falaq/laravel.svg)](https://packagist.org/packages/al-falaq/laravel)
+[![Total Downloads](https://img.shields.io/packagist/dt/al-falaq/laravel.svg)](https://packagist.org/packages/al-falaq/laravel)
+[![PHP Version](https://img.shields.io/packagist/php-v/al-falaq/laravel.svg)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20.svg)](https://laravel.com/)
-[![License](https://img.shields.io/github/license/Al-Falaq/laravel.svg)](LICENSE)
+[![License](https://img.shields.io/packagist/l/al-falaq/laravel.svg)](LICENSE)
 
 > **v0.1.0 — approved for release.**
 >
