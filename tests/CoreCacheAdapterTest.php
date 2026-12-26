@@ -38,7 +38,8 @@ final class CoreCacheAdapterTest extends TestCase
         self::assertMatchesRegularExpression('/\A[0-9a-f]{64}\z/', $key->hash);
 
         $differentVersion = $record;
-        $differentVersion['library_version'] = '0.7.0';
+        // A sentinel that can never collide with a tagged core LibraryVersion::CURRENT.
+        $differentVersion['library_version'] = 'different-library-version';
         self::assertNotSame($key->hash, CoreCacheAdapter::keyFor($differentVersion)->hash);
 
         $differentParameters = $record;

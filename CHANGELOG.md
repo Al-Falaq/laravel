@@ -17,6 +17,15 @@ Planned additive minor `0.2.0` (Release C, PR 6). No `AlFalaqService` signature,
 
 - Supported core range widened to `al-falaq/al-falaq` `^0.5.0 || ^0.6.0 || ^0.7.0` (never narrowed). CI adds a forward-compatibility matrix leg against core `dev-main`; the stable legs keep `v0.6.0` coverage with guarded skips for the new core APIs.
 
+## [0.1.1] - 2026-12-26
+
+Patch release fixing the CI gates on the `0.1.0` line. No runtime code, public signature, facade, discovery alias or core dependency changed.
+
+### Fixed
+
+- `CoreCacheAdapterTest::test_key_is_derived_from_the_full_timetable_record` now uses a sentinel `library_version` that cannot collide with a tagged `LibraryVersion::CURRENT` (the hardcoded `'0.7.0'` collided once core `v0.7.0` was published, failing the `prefer-stable` matrix legs).
+- Locked `league/commonmark` (dev dependency via `laravel/framework`) updated from `2.10.11` to `2.11.5` to clear security advisory `PKSA-pfdn-kcbw-n4m7` from `composer audit`.
+
 ## [0.1.0] - 2026-12-12
 
 First release of the Laravel bridge for [al-falaq](https://github.com/al-falaq/al-falaq). The staged `AlFalaqService` contract ships all 16 §11.1 methods — five from M1, four from M2 and seven from M3 — through five facades and five focused services. **No core file was modified.** Signed off by the al-falaq core team on 2026-12-12; tagging follows a green `main` run.
