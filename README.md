@@ -1,5 +1,11 @@
 # al-falaq/laravel
 
+[![CI](https://github.com/Al-Falaq/laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/Al-Falaq/laravel/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/github/v/tag/Al-Falaq/laravel?label=version)](https://github.com/Al-Falaq/laravel/tags)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20.svg)](https://laravel.com/)
+[![License](https://img.shields.io/github/license/Al-Falaq/laravel.svg)](LICENSE)
+
 > **v0.1.0 — approved for release.**
 >
 > The al-falaq core team signed off on 2026-12-12. The tag is pushed only after a green `main` run; see [docs/release-checklist.md](docs/release-checklist.md). For the release notes, see [CHANGELOG.md](CHANGELOG.md); for support, see [DESIGN.md](DESIGN.md) §4.
