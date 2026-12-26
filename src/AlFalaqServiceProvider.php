@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlFalaq\Laravel;
 
+use AlFalaq\AlFalaq\AlFalaq;
 use AlFalaq\AlFalaq\Hijri\Services\GregorianToHijriConverter;
 use AlFalaq\AlFalaq\Moon\Services\CrescentCalculator;
 use AlFalaq\AlFalaq\Prayer\Services\NextPrayerResolver;
@@ -16,9 +17,6 @@ use AlFalaq\Laravel\Clock\LaravelClock;
 use AlFalaq\Laravel\Contracts\AlFalaqConfiguration as ConfigurationContract;
 use AlFalaq\Laravel\Contracts\AlFalaqService;
 use AlFalaq\Laravel\Contracts\Clock;
-use AlFalaq\Laravel\Contracts\CorePrayerTimes;
-use AlFalaq\Laravel\Core\CorePrayerTimesResolver;
-use AlFalaq\Laravel\Core\DirectPrayerTimes;
 use AlFalaq\Laravel\Factories\CalculationParametersFactory;
 use AlFalaq\Laravel\Factories\CoordinatesFactory;
 use AlFalaq\Laravel\Services\AlFalaqManager;
@@ -67,13 +65,7 @@ final class AlFalaqServiceProvider extends ServiceProvider
         $this->app->singleton(CoordinatesFactory::class);
         $this->app->singleton(CalendarRegistry::class);
         $this->app->singleton(CivilDateResolver::class);
-        // One version-appropriate calculation path, chosen here and never per call.
-        $this->app->singleton(DirectPrayerTimes::class);
-        $this->app->singleton(CorePrayerTimesResolver::class);
-        $this->app->singleton(
-            CorePrayerTimes::class,
-            static fn (Container $app): CorePrayerTimes => $app->make(CorePrayerTimesResolver::class)->resolve(),
-        );
+        $this->app->singleton(AlFalaq::class, static fn (): AlFalaq => AlFalaq::default());
         $this->app->singleton(PrayerTimesService::class);
         $this->app->singleton(QiblaService::class);
         $this->app->singleton(MoonService::class);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlFalaq\Laravel\Services;
 
+use AlFalaq\AlFalaq\AlFalaq;
 use AlFalaq\AlFalaq\Prayer\Enums\PolarCircleRule;
 use AlFalaq\AlFalaq\Prayer\Services\NextPrayerResolver;
 use AlFalaq\AlFalaq\Prayer\Services\PrayerTimesCalculator;
@@ -19,7 +20,6 @@ use AlFalaq\AlFalaq\SharedKernel\ValueObjects\Coordinates;
 use AlFalaq\Laravel\Caching\TimetableCache;
 use AlFalaq\Laravel\Contracts\AlFalaqConfiguration;
 use AlFalaq\Laravel\Contracts\Clock;
-use AlFalaq\Laravel\Contracts\CorePrayerTimes;
 use AlFalaq\Laravel\Factories\CalculationParametersFactory;
 use AlFalaq\Laravel\Factories\CoordinatesFactory;
 
@@ -35,7 +35,7 @@ final readonly class PrayerTimesService
         private NextPrayerResolver $nextPrayer,
         private TimetableCache $cache,
         private Clock $clock,
-        private CorePrayerTimes $core,
+        private AlFalaq $core,
     ) {}
 
     /**

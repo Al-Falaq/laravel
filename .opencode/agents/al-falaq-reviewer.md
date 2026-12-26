@@ -100,14 +100,14 @@ CodeRabbit's highest-value findings here are often about **absent** work. For ev
 - New binding/lifetime → provider, `DESIGN.md` §9 inventory, `BindingTest`/`DiscoveryTest`, and an Octane-safety check.
 - New contract method → §11.1 signature, §11.6 milestone row, manager delegate, facade `@method` docblock, parity test, `GovernanceTest` expected list, README/DESIGN — all in one commit.
 - New/removed test → coverage and infection baselines, test-count claims in docs.
-- New dependency or widened core constraint → lock file, `deps:analyse`, §4.3 discipline, `composer audit`, `composer validate --strict`.
+- New dependency or changed core constraint → lock file, `deps:analyse`, §4.3 discipline, `composer audit`, `composer validate --strict`; a narrowed core range is breaking and must be called out in the changelog (DESIGN §20).
 - A stated guarantee ("never stale", "core results unchanged", "no clock read", "Carbon never reaches core") → enumerate every condition it requires and check docs and tests state and enforce all of them.
 
 ### 10. Adversarial second pass (mandatory)
 After the first pass, re-read the diff asking *"what did I just wave through?"*:
 - For each changed file and each PR-body claim, ask: *what breaks if this claim is slightly wrong?* Report it if you can name the actor and the outcome.
 - Re-check **unmodified neighbours** of every hunk: a service change often invalidates an untouched facade docblock, README snippet, config sample, binding inventory, parity case, or gate baseline.
-- Re-check every number, key, version, path, enum, milestone, method name, and count **literally** — M2-vs-M3, `^0.5.0 || ^0.6.0`, 95% thresholds, `alfalaq-config`, `alfalaq.coordinates`, `alfalaq.date`, `v0.1.0`.
+- Re-check every number, key, version, path, enum, milestone, method name, and count **literally** — M2-vs-M3, `^0.8.0`, 95% thresholds, `alfalaq-config`, `alfalaq.coordinates`, `alfalaq.date`, `v0.1.1`.
 - Run the checks you can (`php -l` on changed PHP files, `rg` for stale identifiers, `composer validate --strict`, `composer pint`, `composer stan`, `composer test`) and cite the output when it exposes drift.
 - Only after this pass is complete may you conclude the review. Do not loop it to inflate the finding count; a clean pass is a valid result.
 

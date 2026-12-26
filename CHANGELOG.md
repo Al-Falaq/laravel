@@ -4,18 +4,18 @@ All notable changes to `al-falaq/laravel` are recorded here. The project follows
 
 ## [Unreleased]
 
-Planned additive minor `0.2.0` (Release C, PR 6). No `AlFalaqService` signature, clock seam or cache-discriminator contract changes.
+Planned minor `0.2.0` (Release C follow-up). First-party sibling packages track the latest `0.x` core line; this drops older core lines, which is a breaking change permitted during `0.x` (DESIGN §20). No `AlFalaqService` signature, clock seam or cache-discriminator contract changes.
 
 ### Added
 
 - Supply-chain CI: `composer sbom` generates an SPDX 2.3 document from `composer.lock` (dev-time tool, no runtime dependency; `SOURCE_DATE_EPOCH` makes it reproducible), CI uploads it as an artifact, and a single tag-gated job publishes it with the `v0.2.*` release after all four CI legs pass. `composer audit` remains a blocking gate in `composer ci`.
 - `tests/CacheTest.php` pins the version-complete canonical cache-key record: every input and every field of `CalculationParameters::toArray()` is part of the key, and changing any one yields a new key. No bridge signature, clock seam, cache-key contract or runtime dependency changed.
-- Opt-in adoption of the core P1.5 facade through a bridge-owned `CorePrayerTimes` port. The calculation path is chosen once at container wiring: the facade on cores that declare it, otherwise the existing `PrayerTimesCalculator::defaultFor()` path. Coordinate, date and parameter resolution stay in `PrayerTimesService`.
-- Optional `CoreCacheAdapter` implementing the core P2.5 `CalculationCache` port, hashing the same version-complete `CacheKeyRecord` the bridge's monthly cache uses. The bridge's own cache and its discriminator bypass remain the default.
+- Optional `CoreCacheAdapter` implementing the core `CalculationCache` port, hashing the same version-complete `CacheKeyRecord` the bridge's monthly cache uses. The bridge's own cache and its discriminator bypass remain the default.
 
 ### Changed
 
-- Supported core range widened to `al-falaq/al-falaq` `^0.5.0 || ^0.6.0 || ^0.7.0` (never narrowed). CI adds a forward-compatibility matrix leg against core `dev-main`; the stable legs keep `v0.6.0` coverage with guarded skips for the new core APIs.
+- **Breaking:** required core is now `al-falaq/al-falaq` `^0.8.0`; core `0.5`, `0.6` and `0.7` are no longer supported. `PrayerTimesService` calls the core `AlFalaq\AlFalaq\AlFalaq` facade directly. The bridge-owned `CorePrayerTimes` port, `CorePrayerTimesResolver`, `FacadePrayerTimes`, `DirectPrayerTimes`, version-conditional `class_exists` / `interface_exists` guards and PHPStan-only core stand-ins were removed.
+- CI keeps a forward-compatibility matrix leg against core `dev-main`; the stable leg runs against the current `0.8.x` line with no guarded skips for core APIs.
 
 ## [0.1.1] - 2026-12-26
 

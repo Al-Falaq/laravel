@@ -781,7 +781,7 @@ A single `tests/` suite uses `Orchestra\Testbench\TestCase`; no framework-specif
 - SemVer. During `0.x`, a minor may contain breaking changes, but each must be called out in the changelog; patch releases contain fixes only.
 - `1.0.0` is declared when the API in §11 is frozen and the two-Laravel-version matrix has shipped.
 - Supported Laravel versions: current and previous major only. Dropping a major is a minor (pre-1.0) or major (post-1.0) event with a deprecation cycle of at least one minor release.
-- Core ranges widen additively. Removing support for a core minor is breaking.
+- As a first-party sibling package, this bridge tracks the latest `0.x` core line (`^0.8.0`) so the sibling dependency matrix stays simple; older core minors are dropped when the core advances. That is a breaking change, permitted during `0.x` provided it is called out in the changelog, and to be revisited before `1.0.0` (amending D05's original additive-widening assumption).
 - Config keys are additive: new keys get defaults in the package config; published copies keep working through `mergeConfigFrom` semantics.
 - Every release carries a changelog entry and a "tested against" matrix in the release notes.
 - Bug reports should include the reproducibility bundle: Laravel version, PHP version, package version, core version, method, coordinates, date, and full `CalculationParameters::toArray()` plus metadata outcome when applicable — the same record the core asks for.

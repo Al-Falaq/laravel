@@ -40,12 +40,12 @@ See [DESIGN.md](DESIGN.md) for the founding design, boundaries, API surface, com
 |---|---|
 | PHP | 8.2+ (PHP 8.3+ with Laravel 13) |
 | Laravel | 12.x, 13.x |
-| Core library | `al-falaq/al-falaq` `^0.5.0 \|\| ^0.6.0 \|\| ^0.7.0` |
+| Core library | `al-falaq/al-falaq` `^0.8.0` |
 | Composer | 2.x |
 
 The package requires only the Illuminate components it actually uses plus the core library. It never makes al-falaq require Laravel.
 
-**Supported versions** ([DESIGN.md](DESIGN.md) §4, §20): Laravel 13 is the primary target (PHP 8.3–8.5) and Laravel 12 is supported (PHP 8.2–8.4); Laravel 11 and older are not supported. The package's own PHP floor is `^8.2` because that is the core floor and Laravel 12 accepts it — Composer naturally resolves PHP 8.3+ for Laravel 13 users. Support covers the current and previous major only; dropping a major is a minor (pre-1.0) or major (post-1.0) event with at least one minor deprecation cycle. Core ranges widen additively, and removing support for a core minor is breaking. The narrower CI-verified "tested against" matrix is in [CHANGELOG.md](CHANGELOG.md).
+**Supported versions** ([DESIGN.md](DESIGN.md) §4, §20): Laravel 13 is the primary target (PHP 8.3–8.5) and Laravel 12 is supported (PHP 8.2–8.4); Laravel 11 and older are not supported. The package's own PHP floor is `^8.2` because that is the core floor and Laravel 12 accepts it — Composer naturally resolves PHP 8.3+ for Laravel 13 users. Support covers the current and previous major only; dropping a major is a minor (pre-1.0) or major (post-1.0) event with at least one minor deprecation cycle. As a first-party sibling package, this bridge tracks the latest `0.x` core line (`^0.8.0`) so the sibling dependency matrix stays simple; older core minors are dropped when the core advances, which is a breaking change allowed pre-`1.0.0` and called out in the changelog. The narrower CI-verified "tested against" matrix is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Installation
 

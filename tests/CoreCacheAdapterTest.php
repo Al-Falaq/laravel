@@ -14,17 +14,6 @@ use AlFalaq\Laravel\Tests\Doubles\RecordingCacheRepository;
 /** The optional core cache port reuses the bridge's full, version-complete key record. */
 final class CoreCacheAdapterTest extends TestCase
 {
-    private const CACHE_PORT = 'AlFalaq\\AlFalaq\\SharedKernel\\Contracts\\CalculationCache';
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        if (! interface_exists(self::CACHE_PORT)) {
-            $this->markTestSkipped('The core CalculationCache port ships in al-falaq/al-falaq 0.7.0.');
-        }
-    }
-
     public function test_key_is_derived_from_the_full_timetable_record(): void
     {
         $record = self::record();

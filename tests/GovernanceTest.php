@@ -104,14 +104,6 @@ final class GovernanceTest extends TestCase
             $relative = substr($path, strlen($root) + 1, -4);
             $class = 'AlFalaq\\Laravel\\'.str_replace('/', '\\', $relative);
 
-            // The opt-in core cache adapter cannot load on cores before the
-            // P2.5 port; its own test skips there, and this structural scan
-            // must not autoload it either.
-            if (str_ends_with($path, '/Caching/CoreCacheAdapter.php')
-                && ! interface_exists('AlFalaq\\AlFalaq\\SharedKernel\\Contracts\\CalculationCache')) {
-                continue;
-            }
-
             if (! class_exists($class)) {
                 continue;
             }

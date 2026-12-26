@@ -11,9 +11,8 @@ use Illuminate\Contracts\Cache\Repository;
 /**
  * Optional adapter from the core cache port to Laravel's cache store.
  *
- * It is opt-in and lazily autoloaded: installations on cores before P2.5 never
- * load the interface. Callers derive keys from the same `CacheKeyRecord` the
- * bridge's timetable cache uses, so the full version-complete record is kept.
+ * It is opt-in: callers derive keys from the same `CacheKeyRecord` the bridge's
+ * timetable cache uses, so the full version-complete record is kept.
  */
 final readonly class CoreCacheAdapter implements CalculationCache
 {
